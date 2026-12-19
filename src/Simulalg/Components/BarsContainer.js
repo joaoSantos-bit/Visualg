@@ -1,7 +1,14 @@
 import React from "react";
 import Bar from "./Bar";
 
-const BarsContainer = ({ heightContainer, barsValues, maxValue, color }) => {
+const BarsContainer = ({
+  heightContainer,
+  barsValues,
+  sortedStatusBars,
+  comparedBars,
+  maxValue,
+  colors
+}) => {
   const containerStyle = {
     padding: "50px 30px 10px 30px",
     display: "flex",
@@ -12,13 +19,17 @@ const BarsContainer = ({ heightContainer, barsValues, maxValue, color }) => {
   };
 
   const renderedBars = barsValues.map((barValue, index) => {
+    let barColor = colors.base;
+    if (comparedBars.includes(index)) barColor = colors.swapping;
+    if (sortedStatusBars[index]) barColor = colors.sorted;
+
     return (
       <Bar
         id={index}
         key={index}
         height={`calc((100% / ${maxValue}) * ${barValue})`}
         width={`calc(90% / ${barsValues.length})`}
-        color={color}
+        color={barColor}
       />
     );
   });

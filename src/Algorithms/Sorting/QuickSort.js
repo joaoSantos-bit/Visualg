@@ -1,61 +1,52 @@
 const QuickSort = barsValues => {
-    const animationStates = [];
     const newBarsValues = [...barsValues];
+    const animationStates = [];
 
-    animationStates.push({ op: 'sort', barsIdxs: [0] });
-    quickSortAux(newBarsValues, 0, newBarsValues.length - 1, animationStates);
+    const partition = (low, high) => {
+        const pivot = newBarsValues[high];
 
-    return [animationStates, barsValues];
+        for (let i = low; i < high; i++) {
+            animationStates.push({ op: 'compare', barsIdxs: [i, high] });
+
+            if (newBarsValues[i] < pivot) {
+                const lowValue = newBarsValues[low];
+                newBarsValues[low] = newBarsValues[i];
+                newBarsValues[i] = lowValue;
+
+                if (low !== i) {
+                    animationStates.push({ op: 'swap', barsIdxs: [low, i] });
+                }
+                low++;
+            }
+        }
+
+        const pivotValue = newBarsValues[low];
+        newBarsValues[low] = newBarsValues[high];
+        newBarsValues[high] = pivotValue;
+
+        if (low !== high) {
+            animationStates.push({ op: 'swap', barsIdxs: [low, high] });
+        }
+
+        animationStates.push({ op: 'sort', barsIdxs: [low] });
+        return low;
+    };
+
+    const quickSort = (low, high) => {
+        if (low >= high) {
+            if (low >= 0 && low < newBarsValues.length) {
+                animationStates.push({ op: 'sort', barsIdxs: [low] });
+            }
+            return;
+        }
+
+        const pivotIndex = partition(low, high);
+        quickSort(low, pivotIndex - 1);
+        quickSort(pivotIndex + 1, high);
+    };
+
+    quickSort(0, newBarsValues.length - 1);
+    return [animationStates, newBarsValues];
 };
-
-
-const quickSortAux = (newBarsValues, left, right, animationStates) => {
-    let index;
-    if (newBarsValues.length > 1) {
-        index = partition(newBarsValues, left, right, animationStates);
-        if (left < index - 1) {
-            quickSortAux(newBarsValues, left, index - 1, animationStates);
-        }
-        
-        if (index < right) {
-            quickSortAux(newBarsValues, index, right,animationStates);
-        }
-    }
-}
-
-
-const partition = (newBarsValues, left, right, animationStates) => {
-    let pivot = newBarsValues[Math.floor((right + left) / 2)]
-    let i = left
-    let j = right;
-
-    while (i <= j) {
-        animationStates.push({ op: 'compare', barsIdxs: [i, j] });
-
-        while (newBarsValues[i] < pivot) {
-            animationStates.push({ op: 'compare', barsIdxs: [i, pivot] });
-            i++;
-        }
-
-        while (newBarsValues[j] > pivot) {
-            animationStates.push({ op: 'compare', barsIdxs: [pivot, j] });
-            j--;
-        }
-
-        if (i <= j) {
-            let tmp = newBarsValues[i];
-            newBarsValues[i] = newBarsValues[j];
-            newBarsValues[j] = tmp;
-            animationStates.push({ op: 'compare', barsIdxs: [i, j] });
-            animationStates.push({ op: 'swap', barsIdxs: [i, j] });
-            i++;
-            j--;
-        }
-    }
-
-    animationStates.push({ op: 'sort', barsIdxs: [i] });
-
-    return i;
-}
 
 export default QuickSort;

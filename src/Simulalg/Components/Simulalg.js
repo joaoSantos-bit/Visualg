@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import { generateBarsValues, generateSortedStatusBarsArray } from '../../Helpers';
 
@@ -11,7 +11,7 @@ import HeapSort from '../../Algorithms/Sorting/HeapSort';
 import BarsContainer from './BarsContainer';
 import TopNavigation from './TopNavigation';
 
-const animationDelay = 0.005;
+const animationDelay = 5;
 const amountOfBars = 200;
 const maxValue = 150;
 const minValue = 5;
@@ -29,99 +29,121 @@ const algorithms = {
     'bs': { name: 'Bubble Sort', run: barsValues => BubbleSort(barsValues) },
     'is': { name: 'Insertion Sort', run: barsValues => InsertionSort(barsValues) },
     'qs': { name: 'Quick Sort', run: barsValues => QuickSort(barsValues) },
-    'hs': { name: 'Heap Sort', run: barsValues => HeapSort(barsValues) } ,
+    'hs': { name: 'Heap Sort', run: barsValues => HeapSort(barsValues) },
     'ms': { name: 'Merge Sort', run: barsValues => MergeSort(barsValues) }
 };
 
 const Simulalg = () => {
-    const [barsValues, setBarsValues] = useState(generateBarsValues(maxValue, minValue, amountOfBars));
+    const [barsValues, setBarsValues] = useState(() =>
+        generateBarsValues(maxValue, minValue, amountOfBars)
+    );
+    const [sortedStatusBars, setSortedStatusBars] = useState(() =>
+        generateSortedStatusBarsArray(amountOfBars)
+    );
+    const [comparedBars, setComparedBars] = useState([]);
+    const [animations, setAnimations] = useState([]);
+    const [animationIndex, setAnimationIndex] = useState(0);
     const [running, setRunning] = useState(false);
-    const [currAlgorithm, setCurrAlgorithm] = useState(null);
-    let sortedStatusBars = generateSortedStatusBarsArray(amountOfBars);
-
-    const operations = useMemo(() => ({
-        compare: { 
-            run: animation => {
-                const barsIdxs = animation.barsIdxs;
-                const barsDOM = barsIdxs.map(barIdx => document.getElementById(barIdx));
-                barsDOM.forEach(barDOM => barDOM.style.backgroundColor = colors.swapping);
-                setTimeout(() => {
-                    barsDOM.forEach((barDOM, index) => barDOM.style.backgroundColor = sortedStatusBars[barsIdxs[index]] ? colors.sorted : colors.base);
-                }, animationDelay * 1000);
-            }
-        },
-        swap: {
-            run: animation => {
-                const barsIdxs = animation.barsIdxs;
-                const [barDOM1, barDOM2] = barsIdxs.map(barIdx => document.getElementById(barIdx));
-                const tmpBarHeight = barDOM1.style.height;
-                barDOM1.style.height = barDOM2.style.height;
-                barDOM2.style.height = tmpBarHeight;
-            }
-        },
-        sort: {
-            run: animation => {
-                const barsIdxs = animation.barsIdxs;
-                const barDOM = document.getElementById(barsIdxs[0]);
-                barDOM.style.backgroundColor = colors.sorted;
-                sortedStatusBars[barsIdxs[0]] = true;
-            }
-        },
-        override: {
-            run: animation => {
-                const barsDOM = document.getElementsByClassName('bar');
-                barsDOM[animation.barIdx].style.height = `calc((100% / ${maxValue}) * ${animation.value})`
-            }
-        }
-    }), [sortedStatusBars]);
 
     const resetBars = () => {
-        document.location.reload(true);
+        setRunning(false);
+        setAnimations([]);
+        setAnimationIndex(0);
+        setComparedBars([]);
+        setBarsValues(generateBarsValues(maxValue, minValue, amountOfBars));
+        setSortedStatusBars(generateSortedStatusBarsArray(amountOfBars));
     };
 
-    const doAnimations = useCallback((animations, newBarsValues) => {
-        (async() => { 
-            animations.forEach((animation, index) => {
-                setTimeout(() => {
-                    if (operations[animation.op]) operations[animation.op].run(animation);
+    const runAlgorithm = algorithmKey => {
+        if (running || !algorithms[algorithmKey]) return;
 
-                    setTimeout(() => {
-                        if (index === animations.length - 1) setBarsValues(newBarsValues);
-                    }, animationDelay * 1000); 
-                }, animationDelay * index * 1000); 
-            });
-        
-            // sleep function
-            await new Promise(r => setTimeout(r, animations.length * 1000 * animationDelay));
-        })();
-    }, [operations]);
-    
+        const [nextAnimations] = algorithms[algorithmKey].run(barsValues);
+        setSortedStatusBars(generateSortedStatusBarsArray(amountOfBars));
+        setComparedBars([]);
+        setAnimations(nextAnimations);
+        setAnimationIndex(0);
+        setRunning(true);
+    };
+
     useEffect(() => {
-        const runAlgoritm = async () => {
-            setRunning(true);
-            let [animationStates, newBarsValues] = algorithms[currAlgorithm].run(barsValues);
-            await doAnimations(animationStates, newBarsValues);
-            setCurrAlgorithm(null);
-        };
+        if (!running) return undefined;
 
-        if (currAlgorithm) (async () => runAlgoritm())();
-    }, [currAlgorithm, barsValues, doAnimations]);
+        if (animationIndex >= animations.length) {
+            setRunning(false);
+            setComparedBars([]);
+            setSortedStatusBars(generateSortedStatusBarsArray(amountOfBars).fill(true));
+            return undefined;
+        }
+
+        const timer = window.setTimeout(() => {
+            const animation = animations[animationIndex];
+
+            if (animation.op === 'compare') {
+                setComparedBars(animation.barsIdxs);
+            } else {
+                setComparedBars([]);
+            }
+
+            if (animation.op === 'swap') {
+                setBarsValues(currentValues => {
+                    const nextValues = [...currentValues];
+                    const [firstIndex, secondIndex] = animation.barsIdxs;
+                    const temporary = nextValues[firstIndex];
+                    nextValues[firstIndex] = nextValues[secondIndex];
+                    nextValues[secondIndex] = temporary;
+                    return nextValues;
+                });
+            }
+
+            if (animation.op === 'override') {
+                setBarsValues(currentValues => {
+                    const nextValues = [...currentValues];
+                    nextValues[animation.barIdx] = animation.value;
+                    return nextValues;
+                });
+            }
+
+            if (animation.op === 'sort') {
+                setSortedStatusBars(currentStatus => {
+                    const nextStatus = [...currentStatus];
+                    animation.barsIdxs.forEach(index => {
+                        nextStatus[index] = true;
+                    });
+                    return nextStatus;
+                });
+            }
+
+            if (animationIndex + 1 >= animations.length) {
+                setRunning(false);
+                setSortedStatusBars(generateSortedStatusBarsArray(amountOfBars).fill(true));
+                setComparedBars([]);
+                setAnimations([]);
+                setAnimationIndex(0);
+            } else {
+                setAnimationIndex(currentIndex => currentIndex + 1);
+            }
+        }, animationDelay);
+
+        return () => window.clearTimeout(timer);
+    }, [running, animations, animationIndex]);
 
     return (
         <div className='App'>
             <TopNavigation
-                heightFirstContainer={ heightFirstContainer } 
-                algorithms={ algorithms }
-                onAlgorithmChange={setCurrAlgorithm}
+                heightFirstContainer={heightFirstContainer}
+                algorithms={algorithms}
+                onAlgorithmChange={runAlgorithm}
                 onResetBars={resetBars}
                 running={running}
             />
             <BarsContainer
                 heightContainer={heightContainer}
                 barsValues={barsValues}
+                sortedStatusBars={sortedStatusBars}
+                comparedBars={comparedBars}
                 maxValue={maxValue}
-                color={colors.base}
-            /> 
+                colors={colors}
+            />
         </div>
     );
 };

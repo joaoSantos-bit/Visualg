@@ -1,57 +1,63 @@
 const MergeSort = barsValues => {
+    const newBarsValues = [...barsValues];
     const animationStates = [];
-    let newBarsVaues = [...barsValues];
-    const auxiliaryArray = newBarsVaues.slice();
-    
-    mergeSortHelper(newBarsVaues, 0, newBarsVaues.length - 1, auxiliaryArray, animationStates);
-    
-    // include sort animations
-    const animationStatesAux1 = animationStates.slice(0, animationStates.length - (barsValues.length * 2));
-    const animationStatesAux2 = animationStates.slice(animationStates.length - (barsValues.length * 2) - 1, animationStates.length);
 
-    for (let i = 1, countSplice = 0; i <= barsValues.length; i++, countSplice++) {
-        animationStatesAux2.splice(i * 2 + countSplice, 0, { op: 'sort', barsIdxs: [i - 1] });
-    }
- 
-    return [[...animationStatesAux1, ...animationStatesAux2], newBarsVaues];
-}
-  
-function mergeSortHelper(mainArray, startIdx, endIdx, auxiliaryArray, animationStates) {
-    if (startIdx === endIdx) return;
+    const merge = (start, middle, end) => {
+        const left = newBarsValues.slice(start, middle + 1);
+        const right = newBarsValues.slice(middle + 1, end + 1);
+        let leftIndex = 0;
+        let rightIndex = 0;
+        let targetIndex = start;
 
-    const middleIdx = Math.floor((startIdx + endIdx) / 2);
-    mergeSortHelper(auxiliaryArray, startIdx, middleIdx, mainArray, animationStates);
-    mergeSortHelper(auxiliaryArray, middleIdx + 1, endIdx, mainArray, animationStates);
-    merge(mainArray, startIdx, middleIdx, endIdx, auxiliaryArray, animationStates);
-}
-  
-function merge(mainArray, startIdx, middleIdx, endIdx, auxiliaryArray, animationStates) {
-    let k = startIdx;
-    let i = startIdx;
-    let j = middleIdx + 1;
+        while (leftIndex < left.length && rightIndex < right.length) {
+            animationStates.push({
+                op: 'compare',
+                barsIdxs: [start + leftIndex, middle + 1 + rightIndex]
+            });
 
-    while (i <= middleIdx && j <= endIdx) {
-        animationStates.push({ op: 'compare', barsIdxs: [i, j] });
-        if (auxiliaryArray[i] <= auxiliaryArray[j]) {
-            animationStates.push({ op: 'override', barIdx: k, value: auxiliaryArray[i] });
-            mainArray[k++] = auxiliaryArray[i++];
-        } else {
-            animationStates.push({ op: 'override', barIdx: k, value: auxiliaryArray[j] });
-            mainArray[k++] = auxiliaryArray[j++];
+            if (left[leftIndex] <= right[rightIndex]) {
+                newBarsValues[targetIndex] = left[leftIndex];
+                animationStates.push({ op: 'override', barIdx: targetIndex, value: left[leftIndex] });
+                leftIndex++;
+            } else {
+                newBarsValues[targetIndex] = right[rightIndex];
+                animationStates.push({ op: 'override', barIdx: targetIndex, value: right[rightIndex] });
+                rightIndex++;
+            }
+            targetIndex++;
         }
+
+        while (leftIndex < left.length) {
+            newBarsValues[targetIndex] = left[leftIndex];
+            animationStates.push({ op: 'compare', barsIdxs: [targetIndex, targetIndex] });
+            animationStates.push({ op: 'override', barIdx: targetIndex, value: left[leftIndex] });
+            leftIndex++;
+            targetIndex++;
+        }
+
+        while (rightIndex < right.length) {
+            newBarsValues[targetIndex] = right[rightIndex];
+            animationStates.push({ op: 'compare', barsIdxs: [targetIndex, targetIndex] });
+            animationStates.push({ op: 'override', barIdx: targetIndex, value: right[rightIndex] });
+            rightIndex++;
+            targetIndex++;
+        }
+    };
+
+    const mergeSort = (start, end) => {
+        if (start >= end) return;
+        const middle = Math.floor((start + end) / 2);
+        mergeSort(start, middle);
+        mergeSort(middle + 1, end);
+        merge(start, middle, end);
+    };
+
+    mergeSort(0, newBarsValues.length - 1);
+    for (let index = 0; index < newBarsValues.length; index++) {
+        animationStates.push({ op: 'sort', barsIdxs: [index] });
     }
 
-    while (i <= middleIdx) {
-        animationStates.push({ op: 'compare', barsIdxs: [i, i] });
-        animationStates.push({ op: 'override', barIdx: k, value: auxiliaryArray[i] });
-        mainArray[k++] = auxiliaryArray[i++];
-    }
-
-    while (j <= endIdx) {
-        animationStates.push({ op: 'compare', barsIdxs: [j, j] });
-        animationStates.push({ op: 'override', barIdx: k, value: auxiliaryArray[j] });
-        mainArray[k++] = auxiliaryArray[j++];
-    }
-}
+    return [animationStates, newBarsValues];
+};
 
 export default MergeSort;

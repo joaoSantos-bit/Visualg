@@ -1,55 +1,46 @@
-const animationStates = [];
 const HeapSort = barsValues => {
     const newBarsValues = [...barsValues];
-    
-    heapSortAux(newBarsValues, animationStates);
-    animationStates.push({ op: 'sort', barsIdxs: [0] });
+    const animationStates = [];
 
-    return [animationStates, newBarsValues];
-}
+    const buildHeap = (length, rootIndex) => {
+        let largest = rootIndex;
+        const left = 2 * rootIndex + 1;
+        const right = 2 * rootIndex + 2;
 
-const heapSortAux = (newBarsValues) => {
-    const len = newBarsValues.length;
+        if (left < length) {
+            animationStates.push({ op: 'compare', barsIdxs: [left, largest] });
+            if (newBarsValues[left] > newBarsValues[largest]) largest = left;
+        }
 
-    for (let i = len / 2 - 1; i >= 0; i--) {
-        buildHeap(newBarsValues, len, i);
+        if (right < length) {
+            animationStates.push({ op: 'compare', barsIdxs: [right, largest] });
+            if (newBarsValues[right] > newBarsValues[largest]) largest = right;
+        }
+
+        if (largest !== rootIndex) {
+            const temporary = newBarsValues[rootIndex];
+            newBarsValues[rootIndex] = newBarsValues[largest];
+            newBarsValues[largest] = temporary;
+            animationStates.push({ op: 'swap', barsIdxs: [rootIndex, largest] });
+            buildHeap(length, largest);
+        }
+    };
+
+    for (let i = Math.floor(newBarsValues.length / 2) - 1; i >= 0; i--) {
+        buildHeap(newBarsValues.length, i);
     }
 
-    for (let i = len - 1; i > 0; i--) {
-        let tmp = newBarsValues[i];
-        newBarsValues[i] = newBarsValues[0];
-        newBarsValues[0] = tmp;
-        
-        animationStates.push({ op: 'swap', barsIdxs: [i, 0] });
+    for (let i = newBarsValues.length - 1; i > 0; i--) {
+        const temporary = newBarsValues[0];
+        newBarsValues[0] = newBarsValues[i];
+        newBarsValues[i] = temporary;
+        animationStates.push({ op: 'swap', barsIdxs: [0, i] });
         animationStates.push({ op: 'sort', barsIdxs: [i] });
-        buildHeap(newBarsValues, i, 0);
+        buildHeap(i, 0);
     }
+
+    animationStates.push({ op: 'sort', barsIdxs: [0] });
+    return [animationStates, newBarsValues];
 };
-
-const buildHeap = (newBarsValues, len, i) => {
-    let left = 2 * i + 1;
-    let right = 2 * i + 2;
-    let max = i;
-
-    if (left < len && newBarsValues[left] > newBarsValues[max]) {
-        max = left;
-        animationStates.push({ op: 'compare', barsIdxs: [left, max] });
-    }
-
-    if (right < len && newBarsValues[right] > newBarsValues[max]) {
-        max = right;
-        animationStates.push({ op: 'compare', barsIdxs: [right, max] });
-    }
-
-    if (max !== i) {
-        let tmp = newBarsValues[i];
-        newBarsValues[i] = newBarsValues[max];
-        newBarsValues[max] = tmp;
-        
-        animationStates.push({ op: 'swap', barsIdxs: [i, max] });
-        buildHeap(newBarsValues, len, max, animationStates);
-    }
-};
-
 
 export default HeapSort;
