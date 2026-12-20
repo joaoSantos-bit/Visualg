@@ -9,7 +9,7 @@ describe('Simulalg', () => {
     render(<Simulalg />);
     const bubbleSortButton = screen.getByRole('button', { name: 'Bubble Sort' }) as HTMLButtonElement;
 
-    expect(screen.getAllByRole('img')).toHaveLength(200);
+    expect(screen.getAllByRole('img')).toHaveLength(70);
 
     fireEvent.click(bubbleSortButton);
 
@@ -20,11 +20,21 @@ describe('Simulalg', () => {
     jest.useRealTimers();
   });
 
+  test('changes the number of bars with the density control', () => {
+    render(<Simulalg />);
+
+    fireEvent.change(screen.getByRole('slider', { name: 'Density' }), {
+      target: { value: '50' }
+    });
+
+    expect(screen.getAllByRole('img')).toHaveLength(50);
+  });
+
   test('reset restores the bars and controls', () => {
     render(<Simulalg />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
 
-    expect(screen.getAllByRole('img')).toHaveLength(200);
+    expect(screen.getAllByRole('img')).toHaveLength(70);
   });
 });

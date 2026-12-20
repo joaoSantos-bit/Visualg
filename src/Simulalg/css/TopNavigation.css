@@ -20,9 +20,17 @@
     flex: 1;
 }
 
-.speed-control {
+.control-stack {
     width: 118px;
     flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.speed-control,
+.density-control {
+    width: 118px;
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
@@ -30,7 +38,8 @@
     font-family: Arial, Helvetica, sans-serif;
 }
 
-.speed-control label {
+.speed-control label,
+.density-control label {
     grid-column: 1;
     color: var(--muted);
     font-size: 10px;
@@ -39,7 +48,8 @@
     text-transform: uppercase;
 }
 
-.speed-control span {
+.speed-control span,
+.density-control span {
     grid-column: 2;
     grid-row: 1;
     color: var(--text);
@@ -47,11 +57,17 @@
     font-weight: 700;
 }
 
-.speed-control input {
+.speed-control input,
+.density-control input {
     grid-column: 1 / -1;
     width: 100%;
     accent-color: var(--primary);
     cursor: pointer;
+}
+
+.density-control input:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
 }
 
 .logo {
@@ -129,7 +145,8 @@
         flex-direction: column;
     }
 
-    .speed-control {
+    .speed-control,
+    .density-control {
         width: 160px;
     }
 }
@@ -156,7 +173,8 @@
         width: 100%;
     }
 
-    .speed-control {
+    .speed-control,
+    .density-control {
         width: 100%;
     }
 }

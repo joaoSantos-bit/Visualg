@@ -12,6 +12,8 @@ interface TopNavigationProps {
     running: boolean;
     speed: number;
     onSpeedChange: (speed: number) => void;
+    density: number;
+    onDensityChange: (density: number) => void;
 }
 
 const TopNavigation = ({
@@ -22,7 +24,9 @@ const TopNavigation = ({
     onResetBars,
     running,
     speed,
-    onSpeedChange
+    onSpeedChange,
+    density,
+    onDensityChange
 }: TopNavigationProps) => {
     return (
         <header className="mainTopNavigationWrapper" style={{ height: heightFirstContainer }}>
@@ -40,18 +44,35 @@ const TopNavigation = ({
                     onResetBars={onResetBars}
                     running={running}
                 />
-                <div className="speed-control">
-                    <label htmlFor="animation-speed">Speed</label>
-                    <input
-                        id="animation-speed"
-                        type="range"
-                        min="1"
-                        max="100"
-                        value={speed}
-                        onChange={event => onSpeedChange(Number(event.target.value))}
-                        aria-valuetext={`${speed}%`}
-                    />
-                    <span>{speed}%</span>
+                <div className="control-stack">
+                    <div className="speed-control">
+                        <label htmlFor="animation-speed">Speed</label>
+                        <input
+                            id="animation-speed"
+                            type="range"
+                            min="1"
+                            max="100"
+                            value={speed}
+                            onChange={event => onSpeedChange(Number(event.target.value))}
+                            aria-valuetext={`${speed}%`}
+                        />
+                        <span>{speed}%</span>
+                    </div>
+                    <div className="density-control">
+                        <label htmlFor="bar-density">Density</label>
+                        <input
+                            id="bar-density"
+                            type="range"
+                            min="10"
+                            max="70"
+                            step="10"
+                            value={density}
+                            disabled={running}
+                            onChange={event => onDensityChange(Number(event.target.value))}
+                            aria-valuetext={`${density} bars`}
+                        />
+                        <span>{density}</span>
+                    </div>
                 </div>
             </div>
         </header>

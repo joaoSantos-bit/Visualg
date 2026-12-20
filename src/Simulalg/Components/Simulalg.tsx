@@ -10,6 +10,9 @@ import TopNavigation from './TopNavigation';
 
 const {
     defaultSpeed,
+    defaultDensity,
+    minDensity,
+    maxDensity,
     amountOfBars,
     maxValue,
     minValue,
@@ -20,11 +23,12 @@ const {
 const heightContainer = `calc(98vh - ${heightFirstContainer})`;
 
 const Simulalg = () => {
+    const [barCount, setBarCount] = useState<number>(amountOfBars || defaultDensity);
     const [barsValues, setBarsValues] = useState<number[]>(() =>
-        generateBarsValues(maxValue, minValue, amountOfBars)
+        generateBarsValues(maxValue, minValue, barCount)
     );
     const [sortedStatusBars, setSortedStatusBars] = useState<boolean[]>(() =>
-        generateSortedStatusBarsArray(amountOfBars)
+        generateSortedStatusBarsArray(barCount)
     );
     const [comparedBars, setComparedBars] = useState<number[]>([]);
     const [animations, setAnimations] = useState<Animation[]>([]);
@@ -40,15 +44,29 @@ const Simulalg = () => {
         setAnimations([]);
         setAnimationIndex(0);
         setComparedBars([]);
-        setBarsValues(generateBarsValues(maxValue, minValue, amountOfBars));
-        setSortedStatusBars(generateSortedStatusBarsArray(amountOfBars));
+        setBarsValues(generateBarsValues(maxValue, minValue, barCount));
+        setSortedStatusBars(generateSortedStatusBarsArray(barCount));
+    };
+
+    const changeDensity = (density: number): void => {
+        if (running) return;
+
+        const nextDensity = Math.min(maxDensity, Math.max(minDensity, density));
+        setRunning(false);
+        setSelectedAlgorithm(null);
+        setAnimations([]);
+        setAnimationIndex(0);
+        setComparedBars([]);
+        setBarCount(nextDensity);
+        setBarsValues(generateBarsValues(maxValue, minValue, nextDensity));
+        setSortedStatusBars(generateSortedStatusBarsArray(nextDensity));
     };
 
     const runAlgorithm = (algorithmKey: string): void => {
         if (running || !sortingAlgorithms[algorithmKey]) return;
 
         const [nextAnimations] = sortingAlgorithms[algorithmKey].run(barsValues);
-        setSortedStatusBars(generateSortedStatusBarsArray(amountOfBars));
+        setSortedStatusBars(generateSortedStatusBarsArray(barCount));
         setComparedBars([]);
         setAnimations(nextAnimations);
         setAnimationIndex(0);
@@ -62,7 +80,7 @@ const Simulalg = () => {
         if (animationIndex >= animations.length) {
             setRunning(false);
             setComparedBars([]);
-            setSortedStatusBars(generateSortedStatusBarsArray(amountOfBars).fill(true));
+            setSortedStatusBars(generateSortedStatusBarsArray(barCount).fill(true));
             return undefined;
         }
 
@@ -106,7 +124,7 @@ const Simulalg = () => {
 
             if (animationIndex + 1 >= animations.length) {
                 setRunning(false);
-                setSortedStatusBars(generateSortedStatusBarsArray(amountOfBars).fill(true));
+                setSortedStatusBars(generateSortedStatusBarsArray(barCount).fill(true));
                 setComparedBars([]);
                 setAnimations([]);
                 setAnimationIndex(0);
@@ -116,7 +134,7 @@ const Simulalg = () => {
         }, animationDelay);
 
         return () => window.clearTimeout(timer);
-    }, [running, animations, animationIndex, animationDelay]);
+    }, [running, animations, animationIndex, animationDelay, barCount]);
 
     const statusValue = running
         ? `Running ${selectedAlgorithm ?? ''}`
@@ -135,6 +153,8 @@ const Simulalg = () => {
                 running={running}
                 speed={speed}
                 onSpeedChange={setSpeed}
+                density={barCount}
+                onDensityChange={changeDensity}
             />
             <BarsContainer
                 heightContainer={heightContainer}

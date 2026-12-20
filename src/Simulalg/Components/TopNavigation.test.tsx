@@ -8,8 +8,9 @@ const algorithms = {
 };
 
 describe('TopNavigation', () => {
-  test('renders the title, navigation controls, and speed control', () => {
+  test('renders and changes the speed and density controls', () => {
     const onSpeedChange = jest.fn();
+    const onDensityChange = jest.fn();
 
     render(
       <TopNavigation
@@ -21,16 +22,21 @@ describe('TopNavigation', () => {
         running={false}
         speed={50}
         onSpeedChange={onSpeedChange}
+        density={70}
+        onDensityChange={onDensityChange}
       />
     );
 
     expect(screen.getByRole('heading', { name: 'Visualg' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Bubble Sort' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Quick Sort' })).toBeTruthy();
 
-    const speedSlider = screen.getByRole('slider', { name: 'Speed' });
-    fireEvent.change(speedSlider, { target: { value: '80' } });
+    fireEvent.change(screen.getByRole('slider', { name: 'Speed' }), {
+      target: { value: '80' }
+    });
+    fireEvent.change(screen.getByRole('slider', { name: 'Density' }), {
+      target: { value: '50' }
+    });
 
     expect(onSpeedChange).toHaveBeenCalledWith(80);
+    expect(onDensityChange).toHaveBeenCalledWith(50);
   });
 });

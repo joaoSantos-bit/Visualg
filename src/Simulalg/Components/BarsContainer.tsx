@@ -37,6 +37,8 @@ const BarsContainer = ({
       <Bar
         id={index}
         key={index}
+        value={barValue}
+        showLabel={true}
         height={`calc((100% / ${maxValue}) * ${barValue})`}
         width={`calc(90% / ${barsValues.length})`}
         color={barColor}

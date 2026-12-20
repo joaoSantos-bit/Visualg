@@ -27,5 +27,8 @@ describe('BarsContainer', () => {
     expect(bars).toHaveLength(3);
     expect((bars[0] as HTMLElement).style.backgroundColor).toBe('rgb(223, 173, 67)');
     expect((bars[1] as HTMLElement).style.backgroundColor).toBe('rgb(53, 91, 74)');
+    expect(screen.getByText('10')).toBeTruthy();
+    expect(screen.getByText('20')).toBeTruthy();
+    expect(screen.getByText('30')).toBeTruthy();
   });
 });

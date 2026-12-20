@@ -6,6 +6,9 @@ interface VisualgColors {
 
 interface VisualgConfig {
   defaultSpeed: number;
+  defaultDensity: number;
+  minDensity: number;
+  maxDensity: number;
   amountOfBars: number;
   maxValue: number;
   minValue: number;
@@ -15,8 +18,11 @@ interface VisualgConfig {
 
 const VISUALG_CONFIG: VisualgConfig = {
   defaultSpeed: 50,
-  amountOfBars: 200,
-  maxValue: 150,
+  defaultDensity: 70,
+  minDensity: 10,
+  maxDensity: 70,
+  amountOfBars: 70,
+  maxValue: 99,
   minValue: 5,
   heightFirstContainer: '112px',
   colors: {
