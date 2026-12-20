@@ -91,6 +91,7 @@
 
 .mainTopNavigationWrapper {
     box-sizing: border-box;
+    flex: 0 0 112px;
     min-height: 112px;
     display: flex;
     align-items: center;
@@ -128,6 +129,7 @@
 
 @media (max-width: 900px) {
     .mainTopNavigationWrapper {
+        flex-basis: 184px;
         min-height: 184px;
         align-items: flex-start;
         padding: 16px 12px;
@@ -159,7 +161,8 @@
 
 @media (max-width: 600px) {
     .mainTopNavigationWrapper {
-        height: auto !important;
+        flex-basis: auto;
+        height: auto;
         flex-direction: column;
         align-items: stretch;
         gap: 14px;

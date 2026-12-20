@@ -4,7 +4,7 @@ import '../css/TopNavigation.css';
 import { SortingFunction } from '../../Algorithms/Sorting/SortingTypes';
 
 interface TopNavigationProps {
-    heightFirstContainer: string;
+    heightFirstContainer?: string;
     statusValue: string;
     algorithms: Record<string, { name: string; run: SortingFunction }>;
     onAlgorithmChange: (key: string) => void;
@@ -19,7 +19,6 @@ interface TopNavigationProps {
 }
 
 const TopNavigation = ({
-    heightFirstContainer,
     statusValue,
     algorithms,
     onAlgorithmChange,
@@ -33,7 +32,7 @@ const TopNavigation = ({
     onDensityChange
 }: TopNavigationProps) => {
     return (
-        <header className="mainTopNavigationWrapper" style={{ height: heightFirstContainer }}>
+        <header className="mainTopNavigationWrapper">
             <div className="brand-group">
                 <h1 className="logo">Visualg</h1>
                 <div className="status-group">

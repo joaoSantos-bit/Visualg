@@ -17,16 +17,13 @@ interface BarsContainerProps {
 }
 
 const BarsContainer = ({
-  heightContainer,
   barsValues,
   sortedStatusBars,
   comparedBars,
   maxValue,
   colors
 }: BarsContainerProps) => {
-  const containerStyle: CSSProperties = {
-    height: heightContainer
-  };
+  const containerStyle: CSSProperties = {};
 
   const renderedBars = barsValues.map((barValue, index) => {
     let barColor = colors.base;
