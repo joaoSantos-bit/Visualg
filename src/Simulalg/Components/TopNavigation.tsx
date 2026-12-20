@@ -10,6 +10,8 @@ interface TopNavigationProps {
     onAlgorithmChange: (key: string) => void;
     onResetBars: () => void;
     running: boolean;
+    speed: number;
+    onSpeedChange: (speed: number) => void;
 }
 
 const TopNavigation = ({
@@ -18,7 +20,9 @@ const TopNavigation = ({
     algorithms,
     onAlgorithmChange,
     onResetBars,
-    running
+    running,
+    speed,
+    onSpeedChange
 }: TopNavigationProps) => {
     return (
         <header className="mainTopNavigationWrapper" style={{ height: heightFirstContainer }}>
@@ -36,6 +40,19 @@ const TopNavigation = ({
                     onResetBars={onResetBars}
                     running={running}
                 />
+                <div className="speed-control">
+                    <label htmlFor="animation-speed">Speed</label>
+                    <input
+                        id="animation-speed"
+                        type="range"
+                        min="1"
+                        max="100"
+                        value={speed}
+                        onChange={event => onSpeedChange(Number(event.target.value))}
+                        aria-valuetext={`${speed}%`}
+                    />
+                    <span>{speed}%</span>
+                </div>
             </div>
         </header>
     );

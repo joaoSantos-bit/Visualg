@@ -9,7 +9,7 @@ import BarsContainer from './BarsContainer';
 import TopNavigation from './TopNavigation';
 
 const {
-    animationDelay,
+    defaultSpeed,
     amountOfBars,
     maxValue,
     minValue,
@@ -31,6 +31,8 @@ const Simulalg = () => {
     const [animationIndex, setAnimationIndex] = useState<number>(0);
     const [running, setRunning] = useState<boolean>(false);
     const [selectedAlgorithm, setSelectedAlgorithm] = useState<string | null>(null);
+    const [speed, setSpeed] = useState<number>(defaultSpeed);
+    const animationDelay = 101 - speed;
 
     const resetBars = (): void => {
         setRunning(false);
@@ -114,7 +116,7 @@ const Simulalg = () => {
         }, animationDelay);
 
         return () => window.clearTimeout(timer);
-    }, [running, animations, animationIndex]);
+    }, [running, animations, animationIndex, animationDelay]);
 
     const statusValue = running
         ? `Running ${selectedAlgorithm ?? ''}`
@@ -131,6 +133,8 @@ const Simulalg = () => {
                 onAlgorithmChange={runAlgorithm}
                 onResetBars={resetBars}
                 running={running}
+                speed={speed}
+                onSpeedChange={setSpeed}
             />
             <BarsContainer
                 heightContainer={heightContainer}

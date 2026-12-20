@@ -5,7 +5,7 @@ interface VisualgColors {
 }
 
 interface VisualgConfig {
-  animationDelay: number;
+  defaultSpeed: number;
   amountOfBars: number;
   maxValue: number;
   minValue: number;
@@ -14,7 +14,7 @@ interface VisualgConfig {
 }
 
 const VISUALG_CONFIG: VisualgConfig = {
-  animationDelay: 5,
+  defaultSpeed: 50,
   amountOfBars: 200,
   maxValue: 150,
   minValue: 5,
