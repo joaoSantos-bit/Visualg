@@ -34,12 +34,14 @@ const Simulalg = () => {
     const [animations, setAnimations] = useState<Animation[]>([]);
     const [animationIndex, setAnimationIndex] = useState<number>(0);
     const [running, setRunning] = useState<boolean>(false);
+    const [paused, setPaused] = useState<boolean>(false);
     const [selectedAlgorithm, setSelectedAlgorithm] = useState<string | null>(null);
     const [speed, setSpeed] = useState<number>(defaultSpeed);
     const animationDelay = 101 - speed;
 
     const resetBars = (): void => {
         setRunning(false);
+        setPaused(false);
         setSelectedAlgorithm(null);
         setAnimations([]);
         setAnimationIndex(0);
@@ -53,6 +55,7 @@ const Simulalg = () => {
 
         const nextDensity = Math.min(maxDensity, Math.max(minDensity, density));
         setRunning(false);
+        setPaused(false);
         setSelectedAlgorithm(null);
         setAnimations([]);
         setAnimationIndex(0);
@@ -71,14 +74,20 @@ const Simulalg = () => {
         setAnimations(nextAnimations);
         setAnimationIndex(0);
         setRunning(true);
+        setPaused(false);
         setSelectedAlgorithm(sortingAlgorithms[algorithmKey].name);
     };
 
+    const togglePause = (): void => {
+        if (running) setPaused(currentPaused => !currentPaused);
+    };
+
     useEffect(() => {
-        if (!running) return undefined;
+        if (!running || paused) return undefined;
 
         if (animationIndex >= animations.length) {
             setRunning(false);
+            setPaused(false);
             setComparedBars([]);
             setSortedStatusBars(generateSortedStatusBarsArray(barCount).fill(true));
             return undefined;
@@ -124,6 +133,7 @@ const Simulalg = () => {
 
             if (animationIndex + 1 >= animations.length) {
                 setRunning(false);
+                setPaused(false);
                 setSortedStatusBars(generateSortedStatusBarsArray(barCount).fill(true));
                 setComparedBars([]);
                 setAnimations([]);
@@ -134,10 +144,12 @@ const Simulalg = () => {
         }, animationDelay);
 
         return () => window.clearTimeout(timer);
-    }, [running, animations, animationIndex, animationDelay, barCount]);
+    }, [running, paused, animations, animationIndex, animationDelay, barCount]);
 
     const statusValue = running
-        ? `Running ${selectedAlgorithm ?? ''}`
+        ? paused
+            ? `Paused ${selectedAlgorithm ?? ''}`
+            : `Running ${selectedAlgorithm ?? ''}`
         : selectedAlgorithm
             ? `${selectedAlgorithm} complete`
             : 'Ready';
@@ -151,6 +163,8 @@ const Simulalg = () => {
                 onAlgorithmChange={runAlgorithm}
                 onResetBars={resetBars}
                 running={running}
+                paused={paused}
+                onTogglePause={togglePause}
                 speed={speed}
                 onSpeedChange={setSpeed}
                 density={barCount}

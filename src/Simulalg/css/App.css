@@ -21,6 +21,8 @@ html,
 body,
 #root {
   min-height: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -54,7 +56,7 @@ ul {
 
 .App {
   min-height: 100vh;
-  overflow: hidden;
+  overflow-x: hidden;
 }
 
 .Container {

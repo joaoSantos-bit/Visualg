@@ -13,11 +13,14 @@
     display: flex;
     align-items: center;
     gap: 18px;
-    width: min(840px, 68%);
+    width: min(840px, calc(100% - 180px));
+    min-width: 0;
+    max-width: 100%;
 }
 
 .wrapperFirstNavBar nav {
-    flex: 1;
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
 .control-stack {
@@ -95,6 +98,8 @@
     gap: 32px;
     padding: 18px 24px;
     width: 100%;
+    max-width: 100%;
+    overflow: hidden;
     border-bottom: 1px solid var(--line);
     background: rgba(255, 253, 247, 0.88);
 }
@@ -145,6 +150,7 @@
         flex-direction: column;
     }
 
+    .control-stack,
     .speed-control,
     .density-control {
         width: 160px;
@@ -173,6 +179,7 @@
         width: 100%;
     }
 
+    .control-stack,
     .speed-control,
     .density-control {
         width: 100%;

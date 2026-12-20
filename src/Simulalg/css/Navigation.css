@@ -5,7 +5,7 @@ nav {
 .navigationList {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(6, minmax(108px, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 12px;
     align-items: center;
 }
@@ -23,9 +23,10 @@ nav {
     color: var(--text);
     cursor: pointer;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    line-height: 1.15;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
@@ -52,9 +53,17 @@ nav {
     color: var(--surface);
 }
 
+.pause-btn {
+    border-color: #4f554d;
+}
+
+.pause-btn:disabled {
+    border-color: var(--line);
+}
+
 @media (max-width: 900px) {
     .navigationList {
-        grid-template-columns: repeat(3, minmax(86px, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 8px;
     }
 

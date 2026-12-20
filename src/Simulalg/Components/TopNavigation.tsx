@@ -10,6 +10,8 @@ interface TopNavigationProps {
     onAlgorithmChange: (key: string) => void;
     onResetBars: () => void;
     running: boolean;
+    paused: boolean;
+    onTogglePause: () => void;
     speed: number;
     onSpeedChange: (speed: number) => void;
     density: number;
@@ -23,6 +25,8 @@ const TopNavigation = ({
     onAlgorithmChange,
     onResetBars,
     running,
+    paused,
+    onTogglePause,
     speed,
     onSpeedChange,
     density,
@@ -43,6 +47,8 @@ const TopNavigation = ({
                     onAlgorithmChange={onAlgorithmChange}
                     onResetBars={onResetBars}
                     running={running}
+                    paused={paused}
+                    onTogglePause={onTogglePause}
                 />
                 <div className="control-stack">
                     <div className="speed-control">

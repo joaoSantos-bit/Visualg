@@ -7,9 +7,18 @@ interface NavigationProps {
   onAlgorithmChange: (key: string) => void;
   onResetBars: () => void;
   running: boolean;
+  paused: boolean;
+  onTogglePause: () => void;
 }
 
-const Navigation = ({ algorithms, onAlgorithmChange, onResetBars, running }: NavigationProps) => {
+const Navigation = ({
+  algorithms,
+  onAlgorithmChange,
+  onResetBars,
+  running,
+  paused,
+  onTogglePause
+}: NavigationProps) => {
   const renderedMenuItems = Object.entries(algorithms).map(([key, algorithm]) => (
     <li key={key}>
       <button
@@ -22,7 +31,7 @@ const Navigation = ({ algorithms, onAlgorithmChange, onResetBars, running }: Nav
         {algorithm.name}
       </button>
     </li>
-  ));
+ ));
 
   return (
     <nav aria-label="Visualizer controls">
@@ -34,6 +43,16 @@ const Navigation = ({ algorithms, onAlgorithmChange, onResetBars, running }: Nav
             onClick={onResetBars}
           >
             Reset
+          </button>
+        </li>
+        <li>
+          <button
+            type="button"
+            className="itemList pause-btn"
+            onClick={onTogglePause}
+            disabled={!running}
+          >
+            {paused ? 'Resume' : 'Pause'}
           </button>
         </li>
         {renderedMenuItems}

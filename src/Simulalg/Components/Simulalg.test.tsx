@@ -20,6 +20,26 @@ describe('Simulalg', () => {
     jest.useRealTimers();
   });
 
+  test('pauses and resumes an active sorting animation', () => {
+    jest.useFakeTimers();
+
+    render(<Simulalg />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Bubble Sort' }));
+
+    const pauseButton = screen.getByRole('button', { name: 'Pause' });
+    fireEvent.click(pauseButton);
+
+    expect(screen.getByRole('button', { name: 'Resume' })).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Resume' }));
+
+    expect(screen.getByRole('button', { name: 'Pause' })).toBeTruthy();
+
+    jest.clearAllTimers();
+    jest.useRealTimers();
+  });
+
   test('changes the number of bars with the density control', () => {
     render(<Simulalg />);
 

@@ -8,37 +8,41 @@ const algorithms = {
 };
 
 describe('Navigation', () => {
-  test('calls the selected algorithm and reset handlers', () => {
-    const onAlgorithmChange = jest.fn();
+  test('calls reset and pause handlers', () => {
     const onResetBars = jest.fn();
+    const onTogglePause = jest.fn();
 
     render(
       <Navigation
         algorithms={algorithms}
-        onAlgorithmChange={onAlgorithmChange}
+        onAlgorithmChange={jest.fn()}
         onResetBars={onResetBars}
-        running={false}
+        running={true}
+        paused={false}
+        onTogglePause={onTogglePause}
       />
     );
 
-    fireEvent.click(screen.getByRole('button', { name: 'Bubble Sort' }));
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Pause' }));
 
-    expect(onAlgorithmChange).toHaveBeenCalledWith('bs');
     expect(onResetBars).toHaveBeenCalledTimes(1);
+    expect(onTogglePause).toHaveBeenCalledTimes(1);
   });
 
-  test('disables algorithm buttons while running', () => {
+  test('shows Resume while paused and disables algorithm buttons', () => {
     render(
       <Navigation
         algorithms={algorithms}
         onAlgorithmChange={jest.fn()}
         onResetBars={jest.fn()}
         running={true}
+        paused={true}
+        onTogglePause={jest.fn()}
       />
     );
 
-    expect((screen.getByRole('button', { name: 'Bubble Sort'}) as HTMLButtonElement).disabled).toBe(true);
-    expect((screen.getByRole('button', { name: 'Quick Sort'}) as HTMLButtonElement).disabled).toBe(true);
+    expect(screen.getByRole('button', { name: 'Resume' })).toBeTruthy();
+    expect((screen.getByRole('button', { name: 'Bubble Sort' }) as HTMLButtonElement).disabled).toBe(true);
   });
 });
