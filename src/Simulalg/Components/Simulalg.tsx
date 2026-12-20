@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { generateBarsValues, generateSortedStatusBarsArray } from '../../Helpers';
 import sortingAlgorithms from '../../Algorithms/Sorting/SortingAlgorithms';
 import VISUALG_CONFIG from '../../VisualgConfig';
+import { Animation } from '../../Algorithms/Sorting/SortingTypes';
 
 import BarsContainer from './BarsContainer';
 import TopNavigation from './TopNavigation';
@@ -19,18 +20,18 @@ const {
 const heightContainer = `calc(98vh - ${heightFirstContainer})`;
 
 const Simulalg = () => {
-    const [barsValues, setBarsValues] = useState(() =>
+    const [barsValues, setBarsValues] = useState<number[]>(() =>
         generateBarsValues(maxValue, minValue, amountOfBars)
     );
-    const [sortedStatusBars, setSortedStatusBars] = useState(() =>
+    const [sortedStatusBars, setSortedStatusBars] = useState<boolean[]>(() =>
         generateSortedStatusBarsArray(amountOfBars)
     );
-    const [comparedBars, setComparedBars] = useState([]);
-    const [animations, setAnimations] = useState([]);
-    const [animationIndex, setAnimationIndex] = useState(0);
-    const [running, setRunning] = useState(false);
+    const [comparedBars, setComparedBars] = useState<number[]>([]);
+    const [animations, setAnimations] = useState<Animation[]>([]);
+    const [animationIndex, setAnimationIndex] = useState<number>(0);
+    const [running, setRunning] = useState<boolean>(false);
 
-    const resetBars = () => {
+    const resetBars = (): void => {
         setRunning(false);
         setAnimations([]);
         setAnimationIndex(0);
@@ -39,7 +40,7 @@ const Simulalg = () => {
         setSortedStatusBars(generateSortedStatusBarsArray(amountOfBars));
     };
 
-    const runAlgorithm = algorithmKey => {
+    const runAlgorithm = (algorithmKey: string): void => {
         if (running || !sortingAlgorithms[algorithmKey]) return;
 
         const [nextAnimations] = sortingAlgorithms[algorithmKey].run(barsValues);
@@ -70,7 +71,7 @@ const Simulalg = () => {
             }
 
             if (animation.op === 'swap') {
-                setBarsValues(currentValues => {
+                setBarsValues((currentValues: number[]) => {
                     const nextValues = [...currentValues];
                     const [firstIndex, secondIndex] = animation.barsIdxs;
                     const temporary = nextValues[firstIndex];
@@ -81,7 +82,7 @@ const Simulalg = () => {
             }
 
             if (animation.op === 'override') {
-                setBarsValues(currentValues => {
+                setBarsValues((currentValues: number[]) => {
                     const nextValues = [...currentValues];
                     nextValues[animation.barIdx] = animation.value;
                     return nextValues;
@@ -89,7 +90,7 @@ const Simulalg = () => {
             }
 
             if (animation.op === 'sort') {
-                setSortedStatusBars(currentStatus => {
+                setSortedStatusBars((currentStatus: boolean[]) => {
                     const nextStatus = [...currentStatus];
                     animation.barsIdxs.forEach(index => {
                         nextStatus[index] = true;
@@ -105,7 +106,7 @@ const Simulalg = () => {
                 setAnimations([]);
                 setAnimationIndex(0);
             } else {
-                setAnimationIndex(currentIndex => currentIndex + 1);
+                setAnimationIndex((currentIndex: number) => currentIndex + 1);
             }
         }, animationDelay);
 
@@ -113,7 +114,7 @@ const Simulalg = () => {
     }, [running, animations, animationIndex]);
 
     return (
-        <div className='App'>
+        <div className="App">
             <TopNavigation
                 heightFirstContainer={heightFirstContainer}
                 algorithms={sortingAlgorithms}

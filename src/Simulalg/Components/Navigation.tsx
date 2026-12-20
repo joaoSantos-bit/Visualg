@@ -1,7 +1,15 @@
 import * as React from 'react';
 import '../css/Navigation.css';
+import { SortingFunction } from '../../Algorithms/Sorting/SortingTypes';
 
-const Navigation = ({ algorithms, onAlgorithmChange, onResetBars, running }) => {
+interface NavigationProps {
+  algorithms: Record<string, { name: string; run: SortingFunction }>;
+  onAlgorithmChange: (key: string) => void;
+  onResetBars: () => void;
+  running: boolean;
+}
+
+const Navigation = ({ algorithms, onAlgorithmChange, onResetBars, running }: NavigationProps) => {
   const renderedMenuItems = Object.entries(algorithms).map(([key, algorithm]) => (
     <li key={key}>
       <button

@@ -1,6 +1,13 @@
 import React from 'react';
 
-const Bar = ({ height, width, color, id }) => {
+interface BarProps {
+    height: string;
+    width: string;
+    color: string;
+    id: number;
+}
+
+const Bar = ({ height, width, color, id }: BarProps) => {
     return (
         <div
             id={`${id}`}

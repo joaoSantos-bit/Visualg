@@ -1,11 +1,13 @@
-const InsertionSort = barsValues => { 
+import { Animation, SortingResult } from './SortingTypes';
+
+const InsertionSort = (barsValues: number[]): SortingResult => {
     const newBarsValues = [...barsValues];
-    const animationStates = [];
+    const animationStates: Animation[] = [];
 
     animationStates.push({ op: 'sort', barsIdxs: [0] });
 
     for (let i = 1; i < newBarsValues.length; i++) {
-        let current = newBarsValues[i];
+        const current = newBarsValues[i];
         let j = i - 1;
         animationStates.push({ op: 'compare', barsIdxs: [i] });
 
@@ -17,12 +19,10 @@ const InsertionSort = barsValues => {
         }
 
         newBarsValues[j + 1] = current;
-
         animationStates.push({ op: 'sort', barsIdxs: [i] });
     }
 
     return [animationStates, newBarsValues];
-}
+};
 
 export default InsertionSort;
-   

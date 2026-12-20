@@ -1,8 +1,10 @@
-const QuickSort = barsValues => {
-    const newBarsValues = [...barsValues];
-    const animationStates = [];
+import { Animation, SortingResult } from './SortingTypes';
 
-    const partition = (low, high) => {
+const QuickSort = (barsValues: number[]): SortingResult => {
+    const newBarsValues = [...barsValues];
+    const animationStates: Animation[] = [];
+
+    const partition = (low: number, high: number): number => {
         const pivot = newBarsValues[high];
 
         for (let i = low; i < high; i++) {
@@ -32,7 +34,7 @@ const QuickSort = barsValues => {
         return low;
     };
 
-    const quickSort = (low, high) => {
+    const quickSort = (low: number, high: number): void => {
         if (low >= high) {
             if (low >= 0 && low < newBarsValues.length) {
                 animationStates.push({ op: 'sort', barsIdxs: [low] });

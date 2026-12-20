@@ -1,8 +1,23 @@
 import React from 'react';
 import Navigation from './Navigation';
 import '../css/TopNavigation.css';
+import { SortingFunction } from '../../Algorithms/Sorting/SortingTypes';
 
-const TopNavigation = ({ heightFirstContainer, algorithms, onAlgorithmChange, onResetBars, running }) => {
+interface TopNavigationProps {
+    heightFirstContainer: string;
+    algorithms: Record<string, { name: string; run: SortingFunction }>;
+    onAlgorithmChange: (key: string) => void;
+    onResetBars: () => void;
+    running: boolean;
+}
+
+const TopNavigation = ({
+    heightFirstContainer,
+    algorithms,
+    onAlgorithmChange,
+    onResetBars,
+    running
+}: TopNavigationProps) => {
     return (
         <header className="mainTopNavigationWrapper" style={{ height: heightFirstContainer }}>
             <h1 className="logo">Visualg</h1>

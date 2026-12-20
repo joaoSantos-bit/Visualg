@@ -1,8 +1,10 @@
-const MergeSort = barsValues => {
-    const newBarsValues = [...barsValues];
-    const animationStates = [];
+import { Animation, SortingResult } from './SortingTypes';
 
-    const merge = (start, middle, end) => {
+const MergeSort = (barsValues: number[]): SortingResult => {
+    const newBarsValues = [...barsValues];
+    const animationStates: Animation[] = [];
+
+    const merge = (start: number, middle: number, end: number): void => {
         const left = newBarsValues.slice(start, middle + 1);
         const right = newBarsValues.slice(middle + 1, end + 1);
         let leftIndex = 0;
@@ -44,7 +46,7 @@ const MergeSort = barsValues => {
         }
     };
 
-    const mergeSort = (start, end) => {
+    const mergeSort = (start: number, end: number): void => {
         if (start >= end) return;
         const middle = Math.floor((start + end) / 2);
         mergeSort(start, middle);

@@ -1,8 +1,10 @@
-const HeapSort = barsValues => {
-    const newBarsValues = [...barsValues];
-    const animationStates = [];
+import { Animation, SortingResult } from './SortingTypes';
 
-    const buildHeap = (length, rootIndex) => {
+const HeapSort = (barsValues: number[]): SortingResult => {
+    const newBarsValues = [...barsValues];
+    const animationStates: Animation[] = [];
+
+    const buildHeap = (length: number, rootIndex: number): void => {
         let largest = rootIndex;
         const left = 2 * rootIndex + 1;
         const right = 2 * rootIndex + 2;

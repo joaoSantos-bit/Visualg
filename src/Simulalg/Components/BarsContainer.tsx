@@ -1,5 +1,20 @@
-import React from "react";
+import React, { CSSProperties } from "react";
 import Bar from "./Bar";
+
+interface BarsColors {
+  base: string;
+  swapping: string;
+  sorted: string;
+}
+
+interface BarsContainerProps {
+  heightContainer: string;
+  barsValues: number[];
+  sortedStatusBars: boolean[];
+  comparedBars: number[];
+  maxValue: number;
+  colors: BarsColors;
+}
 
 const BarsContainer = ({
   heightContainer,
@@ -8,8 +23,8 @@ const BarsContainer = ({
   comparedBars,
   maxValue,
   colors
-}) => {
-  const containerStyle = {
+}: BarsContainerProps) => {
+  const containerStyle: CSSProperties = {
     padding: "50px 30px 10px 30px",
     display: "flex",
     alignItems: "flex-end",
