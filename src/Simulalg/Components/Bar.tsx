@@ -12,7 +12,8 @@ const Bar = ({ height, width, color, id }: BarProps) => {
         <div
             id={`${id}`}
             className="bar"
-            aria-hidden="true"
+            role="img"
+            aria-label={`Bar ${id}`}
             style={{
                 height,
                 width,

@@ -4,7 +4,9 @@ const InsertionSort = (barsValues: number[]): SortingResult => {
     const newBarsValues = [...barsValues];
     const animationStates: Animation[] = [];
 
-    animationStates.push({ op: 'sort', barsIdxs: [0] });
+    if (newBarsValues.length > 0) {
+        animationStates.push({ op: 'sort', barsIdxs: [0] });
+    }
 
     for (let i = 1; i < newBarsValues.length; i++) {
         const current = newBarsValues[i];

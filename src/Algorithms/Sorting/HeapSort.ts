@@ -41,7 +41,9 @@ const HeapSort = (barsValues: number[]): SortingResult => {
         buildHeap(i, 0);
     }
 
-    animationStates.push({ op: 'sort', barsIdxs: [0] });
+    if (newBarsValues.length > 0) {
+        animationStates.push({ op: 'sort', barsIdxs: [0] });
+    }
     return [animationStates, newBarsValues];
 };
 
