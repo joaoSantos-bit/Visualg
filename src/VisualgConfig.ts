@@ -18,11 +18,11 @@ const VISUALG_CONFIG: VisualgConfig = {
   amountOfBars: 200,
   maxValue: 150,
   minValue: 5,
-  heightFirstContainer: '100px',
+  heightFirstContainer: '112px',
   colors: {
-    base: '#DBD4D3',
-    swapping: '#757780',
-    sorted: '#387780'
+    base: '#9FA792',
+    swapping: '#DFAD43',
+    sorted: '#355B4A'
   }
 };
 

@@ -3,9 +3,9 @@ import { render, screen } from '@testing-library/react';
 import BarsContainer from './BarsContainer';
 
 const colors = {
-  base: '#DBD4D3',
-  swapping: '#757780',
-  sorted: '#387780'
+  base: '#9FA792',
+  swapping: '#DFAD43',
+  sorted: '#355B4A'
 };
 
 describe('BarsContainer', () => {
@@ -21,11 +21,11 @@ describe('BarsContainer', () => {
       />
     );
 
-    expect(screen.getByRole('region', { name: 'Visualização das barras' })).toBeTruthy();
+    expect(screen.getByRole('region', { name: 'Sorting bars visualization' })).toBeTruthy();
 
     const bars = screen.getAllByRole('img');
     expect(bars).toHaveLength(3);
-    expect((bars[0] as HTMLElement).style.backgroundColor).toBe('rgb(117, 119, 128)');
-    expect((bars[1] as HTMLElement).style.backgroundColor).toBe('rgb(56, 119, 128)');
+    expect((bars[0] as HTMLElement).style.backgroundColor).toBe('rgb(223, 173, 67)');
+    expect((bars[1] as HTMLElement).style.backgroundColor).toBe('rgb(53, 91, 74)');
   });
 });

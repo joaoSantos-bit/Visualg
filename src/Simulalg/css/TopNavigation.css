@@ -2,59 +2,105 @@
     width: 100%;
 }
 
+.brand-group {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
 .wrapperFirstNavBar {
     box-sizing: border-box;
     display: flex;
     align-items: center;
-    width: 70%;
-}
-
-.wrapperFirstNavBar nav {
-    width: 100%;
+    width: min(760px, 68%);
 }
 
 .logo {
-    font-size: 30px;
-    letter-spacing: 2px;
-    padding: 20px 40px;
-    background-color: var(--accent);
-    color: white;
-    border-radius: 50% 20px 50% 20px;
+    font-size: clamp(30px, 4vw, 44px);
+    line-height: 1;
+    letter-spacing: -0.06em;
+    font-weight: 700;
+}
+
+.logo::after {
+    content: "";
+    display: block;
+    width: 38px;
+    height: 4px;
+    margin-top: 10px;
+    background: var(--primary);
 }
 
 .mainTopNavigationWrapper {
     box-sizing: border-box;
+    min-height: 112px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
-    padding: 0 30px;
+    gap: 32px;
+    padding: 18px 24px;
     width: 100%;
+    border-bottom: 1px solid var(--line);
+    background: rgba(255, 253, 247, 0.88);
+}
+
+.status-group {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.status-label {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.status-value {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
 }
 
 @media (max-width: 900px) {
     .mainTopNavigationWrapper {
-        height: auto !important;
-        min-height: 190px;
+        min-height: 184px;
         align-items: flex-start;
-        padding: 16px;
+        padding: 16px 12px;
+    }
+
+    .brand-group {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
     }
 
     .logo {
-        flex-shrink: 0;
-        padding: 12px 18px;
-        font-size: 24px;
+        margin-top: 4px;
+        font-size: 28px;
     }
 
     .wrapperFirstNavBar {
-        width: calc(100% - 130px);
+        width: calc(100% - 150px);
     }
 }
 
 @media (max-width: 600px) {
     .mainTopNavigationWrapper {
+        height: auto !important;
         flex-direction: column;
         align-items: stretch;
+        gap: 14px;
+    }
+
+    .brand-group {
+        align-items: center;
+        flex-direction: row;
+        justify-content: space-between;
     }
 
     .logo {

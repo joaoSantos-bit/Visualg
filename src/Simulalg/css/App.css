@@ -5,20 +5,30 @@
 }
 
 :root {
-  --background: #f2f5fa;
-  --text: #1f2937;
-  --primary: #83c38f;
-  --danger: #e83151;
-  --accent: #ebe48a;
-  --disabled: #b8bdc6;
+  --background: #f4f1e8;
+  --surface: #fffdf7;
+  --text: #20251f;
+  --muted: #74796e;
+  --line: #d8d4c8;
+  --primary: #b44d38;
+  --primary-dark: #963c2b;
+  --sorted: #355b4a;
+  --swapping: #dfad43;
+  --disabled: #c9c5b9;
 }
 
 html,
 body,
 #root {
   min-height: 100%;
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: var(--background);
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    linear-gradient(rgba(32, 37, 31, 0.035) 1px, transparent 1px),
+    var(--background);
+  background-size: 100% 32px;
   color: var(--text);
 }
 
@@ -34,8 +44,8 @@ button {
 }
 
 button:focus-visible {
-  outline: 3px solid #2563eb;
-  outline-offset: 3px;
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
 }
 
 ul {
@@ -44,4 +54,54 @@ ul {
 
 .App {
   min-height: 100vh;
+  overflow: hidden;
+}
+
+.Container {
+  position: relative;
+  width: calc(100% - 48px);
+  max-width: 1440px;
+  margin: 24px auto 32px;
+  padding: 38px 28px 20px;
+  display: flex;
+  align-items: flex-end;
+  box-sizing: border-box;
+  justify-content: space-evenly;
+  gap: 2px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: 0 14px 40px rgba(53, 49, 38, 0.08);
+}
+
+.Container::before {
+  content: "";
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 20px;
+  height: 1px;
+  background: var(--line);
+}
+
+.bar {
+  position: relative;
+  z-index: 1;
+  min-width: 1px;
+  border-radius: 3px 3px 0 0;
+  transition: height 50ms linear, background-color 80ms ease;
+}
+
+@media (max-width: 900px) {
+  .Container {
+    width: calc(100% - 24px);
+    margin-top: 12px;
+    padding: 24px 12px 12px;
+  }
+
+  .Container::before {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
 }

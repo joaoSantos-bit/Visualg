@@ -30,9 +30,11 @@ const Simulalg = () => {
     const [animations, setAnimations] = useState<Animation[]>([]);
     const [animationIndex, setAnimationIndex] = useState<number>(0);
     const [running, setRunning] = useState<boolean>(false);
+    const [selectedAlgorithm, setSelectedAlgorithm] = useState<string | null>(null);
 
     const resetBars = (): void => {
         setRunning(false);
+        setSelectedAlgorithm(null);
         setAnimations([]);
         setAnimationIndex(0);
         setComparedBars([]);
@@ -49,6 +51,7 @@ const Simulalg = () => {
         setAnimations(nextAnimations);
         setAnimationIndex(0);
         setRunning(true);
+        setSelectedAlgorithm(sortingAlgorithms[algorithmKey].name);
     };
 
     useEffect(() => {
@@ -113,10 +116,17 @@ const Simulalg = () => {
         return () => window.clearTimeout(timer);
     }, [running, animations, animationIndex]);
 
+    const statusValue = running
+        ? `Running ${selectedAlgorithm ?? ''}`
+        : selectedAlgorithm
+            ? `${selectedAlgorithm} complete`
+            : 'Ready';
+
     return (
         <div className="App">
             <TopNavigation
                 heightFirstContainer={heightFirstContainer}
+                statusValue={statusValue}
                 algorithms={sortingAlgorithms}
                 onAlgorithmChange={runAlgorithm}
                 onResetBars={resetBars}

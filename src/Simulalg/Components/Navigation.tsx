@@ -25,7 +25,7 @@ const Navigation = ({ algorithms, onAlgorithmChange, onResetBars, running }: Nav
   ));
 
   return (
-    <nav aria-label="Controles do visualizador">
+    <nav aria-label="Visualizer controls">
       <ul className="navigationList">
         <li>
           <button

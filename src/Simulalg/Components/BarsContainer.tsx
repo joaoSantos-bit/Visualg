@@ -25,11 +25,6 @@ const BarsContainer = ({
   colors
 }: BarsContainerProps) => {
   const containerStyle: CSSProperties = {
-    padding: "50px 30px 10px 30px",
-    display: "flex",
-    alignItems: "flex-end",
-    boxSizing: "border-box",
-    justifyContent: "space-evenly",
     height: heightContainer
   };
 
@@ -53,7 +48,7 @@ const BarsContainer = ({
     <section
       className="Container"
       style={containerStyle}
-      aria-label="Visualização das barras"
+      aria-label="Sorting bars visualization"
     >
       {renderedBars}
     </section>

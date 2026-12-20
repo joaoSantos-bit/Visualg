@@ -7,6 +7,6 @@ describe('App', () => {
     render(<App />);
 
     expect(screen.getByRole('heading', { name: 'Visualg' })).toBeTruthy();
-    expect(screen.getByRole('navigation', { name: 'Controles do visualizador' })).toBeTruthy();
+    expect(screen.getByRole('navigation', { name: 'Visualizer controls' })).toBeTruthy();
   });
 });

@@ -1,52 +1,65 @@
+nav {
+    width: 100%;
+}
+
 .navigationList {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(6, minmax(100px, 1fr));
+    grid-template-columns: repeat(6, minmax(108px, 1fr));
     gap: 12px;
     align-items: center;
 }
-  
+
 .navigationList li {
     min-width: 0;
 }
 
 .itemList {
     width: 100%;
-    min-height: 50px;
-    box-sizing: border-box;
-    border: none;
-    border-radius: 100px;
-    background-color: var(--primary);
-    color: white;
+    min-height: 44px;
+    border: 1px solid #4f554d;
+    border-radius: 2px;
+    background: transparent;
+    color: var(--text);
     cursor: pointer;
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    transition: transform 150ms ease, background-color 150ms ease, opacity 150ms ease;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
 .itemList:hover:not(:disabled) {
-    transform: translateY(-2px);
+    background: var(--text);
+    color: var(--surface);
 }
 
 .itemList:disabled {
-    background-color: var(--disabled);
+    border-color: var(--line);
+    background: transparent;
+    color: var(--disabled);
     cursor: not-allowed;
-    opacity: 0.85;
 }
 
 .reset-btn {
-    background-color: var(--danger);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.reset-btn:hover:not(:disabled) {
+    background: var(--primary);
+    color: var(--surface);
 }
 
 @media (max-width: 900px) {
     .navigationList {
-        grid-template-columns: repeat(3, minmax(90px, 1fr));
+        grid-template-columns: repeat(3, minmax(86px, 1fr));
         gap: 8px;
     }
 
     .itemList {
-        min-height: 42px;
-        font-size: 14px;
+        min-height: 40px;
+        font-size: 11px;
     }
 }

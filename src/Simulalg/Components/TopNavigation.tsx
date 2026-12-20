@@ -5,6 +5,7 @@ import { SortingFunction } from '../../Algorithms/Sorting/SortingTypes';
 
 interface TopNavigationProps {
     heightFirstContainer: string;
+    statusValue: string;
     algorithms: Record<string, { name: string; run: SortingFunction }>;
     onAlgorithmChange: (key: string) => void;
     onResetBars: () => void;
@@ -13,6 +14,7 @@ interface TopNavigationProps {
 
 const TopNavigation = ({
     heightFirstContainer,
+    statusValue,
     algorithms,
     onAlgorithmChange,
     onResetBars,
@@ -20,7 +22,13 @@ const TopNavigation = ({
 }: TopNavigationProps) => {
     return (
         <header className="mainTopNavigationWrapper" style={{ height: heightFirstContainer }}>
-            <h1 className="logo">Visualg</h1>
+            <div className="brand-group">
+                <h1 className="logo">Visualg</h1>
+                <div className="status-group">
+                    <span className="status-label">Status</span>
+                    <span className="status-value">{statusValue}</span>
+                </div>
+            </div>
             <div className="wrapperFirstNavBar">
                 <Navigation
                     algorithms={algorithms}

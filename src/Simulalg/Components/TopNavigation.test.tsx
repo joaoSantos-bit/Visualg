@@ -12,6 +12,7 @@ describe('TopNavigation', () => {
     render(
       <TopNavigation
         heightFirstContainer="100px"
+        statusValue="Ready"
         algorithms={algorithms}
         onAlgorithmChange={jest.fn()}
         onResetBars={jest.fn()}
