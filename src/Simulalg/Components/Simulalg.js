@@ -1,37 +1,22 @@
 import React, { useEffect, useState } from 'react';
 
 import { generateBarsValues, generateSortedStatusBarsArray } from '../../Helpers';
-
-import BubbleSort from '../../Algorithms/Sorting/BubbleSort';
-import MergeSort from '../../Algorithms/Sorting/MergeSort';
-import InsertionSort from '../../Algorithms/Sorting/InsertionSort';
-import QuickSort from '../../Algorithms/Sorting/QuickSort';
-import HeapSort from '../../Algorithms/Sorting/HeapSort';
+import sortingAlgorithms from '../../Algorithms/Sorting/SortingAlgorithms';
+import VISUALG_CONFIG from '../../VisualgConfig';
 
 import BarsContainer from './BarsContainer';
 import TopNavigation from './TopNavigation';
 
-const animationDelay = 5;
-const amountOfBars = 200;
-const maxValue = 150;
-const minValue = 5;
+const {
+    animationDelay,
+    amountOfBars,
+    maxValue,
+    minValue,
+    heightFirstContainer,
+    colors
+} = VISUALG_CONFIG;
 
-const colors = {
-    base: '#DBD4D3',
-    swapping: '#757780',
-    sorted: '#387780'
-};
-
-const heightFirstContainer = '100px';
-const heightContainer = `calc(98vh - ${heightFirstContainer}`;
-
-const algorithms = {
-    'bs': { name: 'Bubble Sort', run: barsValues => BubbleSort(barsValues) },
-    'is': { name: 'Insertion Sort', run: barsValues => InsertionSort(barsValues) },
-    'qs': { name: 'Quick Sort', run: barsValues => QuickSort(barsValues) },
-    'hs': { name: 'Heap Sort', run: barsValues => HeapSort(barsValues) },
-    'ms': { name: 'Merge Sort', run: barsValues => MergeSort(barsValues) }
-};
+const heightContainer = `calc(98vh - ${heightFirstContainer})`;
 
 const Simulalg = () => {
     const [barsValues, setBarsValues] = useState(() =>
@@ -55,9 +40,9 @@ const Simulalg = () => {
     };
 
     const runAlgorithm = algorithmKey => {
-        if (running || !algorithms[algorithmKey]) return;
+        if (running || !sortingAlgorithms[algorithmKey]) return;
 
-        const [nextAnimations] = algorithms[algorithmKey].run(barsValues);
+        const [nextAnimations] = sortingAlgorithms[algorithmKey].run(barsValues);
         setSortedStatusBars(generateSortedStatusBarsArray(amountOfBars));
         setComparedBars([]);
         setAnimations(nextAnimations);
@@ -131,7 +116,7 @@ const Simulalg = () => {
         <div className='App'>
             <TopNavigation
                 heightFirstContainer={heightFirstContainer}
-                algorithms={algorithms}
+                algorithms={sortingAlgorithms}
                 onAlgorithmChange={runAlgorithm}
                 onResetBars={resetBars}
                 running={running}

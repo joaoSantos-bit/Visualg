@@ -1,16 +1,36 @@
 import * as React from 'react';
 import '../css/Navigation.css';
 
-const Navigation = ({ customStyle, algorithms, onAlgorithmChange, onResetBars, running }) => {
-  const renderedMenuItems = Object.keys(algorithms).map((key, index) => {
-    return <button key={index} className={`itemList ${running ? 'itemListDisable' : null} `} onClick={() => onAlgorithmChange(key)} disabled={running}>{ algorithms[key].name }</button>;
-  });
-  
+const Navigation = ({ algorithms, onAlgorithmChange, onResetBars, running }) => {
+  const renderedMenuItems = Object.entries(algorithms).map(([key, algorithm]) => (
+    <li key={key}>
+      <button
+        type="button"
+        className="itemList"
+        onClick={() => onAlgorithmChange(key)}
+        disabled={running}
+        aria-busy={running}
+      >
+        {algorithm.name}
+      </button>
+    </li>
+  ));
+
   return (
-    <ul className='navigationList' style={{ ...customStyle }}>
-      <button className='itemList reset-btn' onClick={() => onResetBars(true)}>Reset</button>
-      { renderedMenuItems }
-    </ul>
+    <nav aria-label="Controles do visualizador">
+      <ul className="navigationList">
+        <li>
+          <button
+            type="button"
+            className="itemList reset-btn"
+            onClick={onResetBars}
+          >
+            Reset
+          </button>
+        </li>
+        {renderedMenuItems}
+      </ul>
+    </nav>
   );
 };
 

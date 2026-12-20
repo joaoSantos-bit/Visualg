@@ -26,7 +26,7 @@ A sorting visualizer
 <br>
 
 ~~~Shell
-$ git clone https://github.com/joaoSantos-bit/Visulalg
+$ git clone https://github.com/joaoSantos-bit/Visualg
 ~~~
 <br>
 
@@ -36,6 +36,12 @@ $ git clone https://github.com/joaoSantos-bit/Visulalg
 ~~~Shell
 $ npm install
 $ npm start
+~~~
+
+~~~Shell
+$ npm run test:ci
+$ npm run lint
+$ npm run build
 ~~~
 <br>
 

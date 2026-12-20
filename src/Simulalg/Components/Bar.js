@@ -2,16 +2,16 @@ import React from 'react';
 
 const Bar = ({ height, width, color, id }) => {
     return (
-        <div 
+        <div
             id={`${id}`}
-            className='bar'
+            className="bar"
+            aria-hidden="true"
             style={{
-                    height: height,
-                    width: width,
-                    backgroundColor: color
-                }}
-        >
-        </div>
+                height,
+                width,
+                backgroundColor: color
+            }}
+        />
     );
 };
 

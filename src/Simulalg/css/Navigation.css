@@ -1,32 +1,52 @@
 .navigationList {
     width: 100%;
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(100px, 1fr));
+    gap: 12px;
     align-items: center;
 }
   
+.navigationList li {
+    min-width: 0;
+}
+
 .itemList {
-    width: 150px;
-    height: 50px;
+    width: 100%;
+    min-height: 50px;
     box-sizing: border-box;
-    color: rgba(1, 1, 1, 0.7);
-    cursor: pointer;
-    background-color: transparent;
     border: none;
+    border-radius: 100px;
+    background-color: var(--primary);
+    color: white;
+    cursor: pointer;
     font-size: 16px;
     font-weight: 600;
     letter-spacing: 1px;
-    background-color: #83C38F;
-    border-radius: 10px;
-    border-radius: 100px;
-    color: white;
+    transition: transform 150ms ease, background-color 150ms ease, opacity 150ms ease;
 }
 
-.itemListDisable {
-    background-color: LIGHTGREY;
+.itemList:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.itemList:disabled {
+    background-color: var(--disabled);
     cursor: not-allowed;
+    opacity: 0.85;
 }
 
 .reset-btn {
-    background-color: #E83151;
+    background-color: var(--danger);
+}
+
+@media (max-width: 900px) {
+    .navigationList {
+        grid-template-columns: repeat(3, minmax(90px, 1fr));
+        gap: 8px;
+    }
+
+    .itemList {
+        min-height: 42px;
+        font-size: 14px;
+    }
 }

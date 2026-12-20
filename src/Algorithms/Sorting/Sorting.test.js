@@ -21,17 +21,19 @@ describe.each(algorithms)('%s', (_name, algorithm) => {
     expect(original).toEqual([9, 3, 7, 1, 5, 2, 8, 4, 6]);
     expect(Array.isArray(animations)).toBe(true);
 
-    animations.forEach(animation => {
-      if (animation.barsIdxs) {
-        animation.barsIdxs.forEach(index => {
-          expect(index).toBeGreaterThanOrEqual(0);
-          expect(index).toBeLessThan(original.length);
-        });
-      }
-      if (animation.op === 'override') {
-        expect(animation.barIdx).toBeGreaterThanOrEqual(0);
-        expect(animation.barIdx).toBeLessThan(original.length);
-      }
+    const barIndices = animations.flatMap(animation => animation.barsIdxs || []);
+    const overrideIndices = animations
+      .filter(animation => animation.op === 'override')
+      .map(animation => animation.barIdx);
+
+    barIndices.forEach(index => {
+      expect(index).toBeGreaterThanOrEqual(0);
+      expect(index).toBeLessThan(original.length);
+    });
+
+    overrideIndices.forEach(index => {
+      expect(index).toBeGreaterThanOrEqual(0);
+      expect(index).toBeLessThan(original.length);
     });
   });
 });

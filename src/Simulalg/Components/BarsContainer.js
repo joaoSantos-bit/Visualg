@@ -35,9 +35,13 @@ const BarsContainer = ({
   });
 
   return (
-    <div className="Container" style={containerStyle}>
+    <section
+      className="Container"
+      style={containerStyle}
+      aria-label="Visualização das barras"
+    >
       {renderedBars}
-    </div>
+    </section>
   );
 };
 
